@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Junction</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f5f7fb;color:#333}
+    header{background:#1f2a44;color:#fff;padding:20px;text-align:center}
+    header h1{margin:0;font-size:32px}
+    header p{margin:8px 0 0}
+    nav{background:#fff;display:flex;gap:15px;justify-content:center;padding:10px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+    nav a{text-decoration:none;color:#1f2a44;font-weight:bold}
+    section{padding:30px;max-width:1000px;margin:auto}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+    .card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+    .card h3{margin-top:0}
+    .btn{background:#1f2a44;color:#fff;padding:12px 18px;border:none;border-radius:8px;cursor:pointer}
+    .btn:hover{opacity:.9}
+    input,textarea{width:100%;padding:10px;border-radius:6px;border:1px solid #ccc}
+    footer{background:#1f2a44;color:#fff;text-align:center;padding:20px;margin-top:40px}
+    .whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;font-size:28px;padding:16px;border-radius:50%;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,.3);z-index:999}
+    .lang-switch{position:fixed;top:20px;right:20px}
+    .lang-switch button{margin-left:5px;padding:6px 10px;border-radius:6px;border:none;cursor:pointer}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Project Junction</h1>
+  <p>One Solution for Project Tension</p>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#form">Enquiry</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p>
+    Project Junction is a trusted platform for students and teachers.
+    We provide school projects, college assignments, research work
+    and teacher support with quality and on-time delivery.
+  </p>
+</section>
+
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>School Projects</h3>
+      <p>Class 9th to 12th all subjects.</p>
+    </div>
+    <div class="card">
+      <h3>College Assignments</h3>
+      <p>Professional & well-researched work.</p>
+    </div>
+    <div class="card">
+      <h3>Research Projects</h3>
+      <p>Final year & research support.</p>
+    </div>
+    <div class="card">
+      <h3>Teacher Support</h3>
+      <p>Question papers & project help.</p>
+    </div>
+  </div>
+</section>
+
+<section id="form">
+  <h2>Student Enquiry</h2>
+  <form onsubmit="sendWhatsApp(); return false;">
+    <input type="text" id="name" placeholder="Student Name" required><br><br>
+    <input type="text" id="class" placeholder="Class / Course" required><br><br>
+    <textarea id="project" placeholder="Project Details" required></textarea><br><br>
+    <button class="btn" type="submit">Submit on WhatsApp</button>
+  </form>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>📱 Phone: 7905397912</p>
+  <p>📧 Email: projectjunction191@gmail.com</p>
+  <p>📸 Instagram: @Project_junction01</p>
+</section>
+
+<section>
+  <h2>Privacy Policy</h2>
+  <p>
+    We do not collect or store personal data. Information shared by students
+    is used only to contact them regarding project services.
+  </p>
+</section>
+
+<footer>
+  <p>© 2026 Project Junction. All Rights Reserved.</p>
+</footer>
+
+<a href="https://wa.me/917905397912" class="whatsapp-float" target="_blank">💬</a>
+
+<div class="lang-switch">
+  <button onclick="alert('Hindi version coming soon')">हिंदी</button>
+  <button>English</button>
+</div>
+
+<script>
+function sendWhatsApp(){
+  var name=document.getElementById('name').value;
+  var cls=document.getElementById('class').value;
+  var proj=document.getElementById('project').value;
+
+  var url='https://wa.me/917905397912?text='+
+  'Name: '+name+'%0a'+
+  'Class: '+cls+'%0a'+
+  'Project: '+proj;
+
+  window.open(url,'_blank');
+}
+</script>
+
+</body>
+</html>
